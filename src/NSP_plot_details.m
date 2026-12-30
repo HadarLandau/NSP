@@ -27,12 +27,14 @@ function [] = NSP_plot_details (details)
   % store the maximum norm
   for k=1:J
     details_norms{k}=sqrt(sum(details{k}.^2,2));
-    max_norms(k)=max(details_norms{k});
+    format shortE
+    max_norms(k)=max(details_norms{k})
   end
 
   % plot
   figure
 
+%
   % plot each set of norms in a subplot
   for k=1:J
          subplot(J,1,k);
@@ -50,14 +52,29 @@ function [] = NSP_plot_details (details)
          xlim([0, 2*pi]);
 
          % set y-axis ticks to show only 0 and the max norm
+         %format shortE
+         ytickformat('%e');
          yticklabels = [0, max_norms(k)];
          set(gca, 'xtick', [0, 2*pi]);
          set(gca,'YTick', yticklabels);
+
+
+         ax=gca;
+         ax.YAxis.Exponent=floor(log10(max_norms(k)));
+         ax.YAxis.TickLabelFormat='%.4g';
 
          % adjust font size and remove box around subplot
          set(gca,'fontsize',24);
          set(gca, 'Box', 'off');
   end
+%}
+
+    %{
+         % set y-axis ticks to show only 0 and the max norm
+         yticklabels = [0, max_norms(k)];
+         set(gca, 'xtick', [0, 2*pi]);
+         set(gca,'YTick', yticklabels);
+    %}
 
   % set the figure size and position on screen
   set(gcf,'position',[10,10,1000,800]);

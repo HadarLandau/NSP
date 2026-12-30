@@ -61,50 +61,37 @@ for epoch=1:epoch_num
     net=train(net,centers,targets);
 
     % Save prediction only at epochs 1, 3, 5 and 7
-
     if epoch==1
 
-        predicted=net(test_center);
-
-        pred_epoch1=reshape(predicted,[],2);
+        predicted=net(test_center)
+        pred_epoch1=reshape(predicted,2,[])
+        pred_epoch1=pred_epoch1';
 
     elseif epoch==3
 
         predicted=net(test_center);
-
-        pred_epoch3=reshape(predicted,[],2);
+        pred_epoch3=reshape(predicted,2,[]);
+        pred_epoch3=pred_epoch3';
 
     elseif epoch==5
 
         predicted=net(test_center);
-
-        pred_epoch5=reshape(predicted,[],2);
+        pred_epoch5=reshape(predicted,2,[]);
+        pred_epoch5=pred_epoch5';
 
     elseif epoch==7
 
         predicted=net(test_center);
-
-        pred_epoch7=reshape(predicted,[],2);
+        pred_epoch7=reshape(predicted,2,[]);
+        pred_epoch7=pred_epoch7';
 
     end
-
 end
 
 %% True circle for comparison
 
 true_circle=[cos(angles);sin(angles)]+test_center;
 
-% Plot the closed circle
-figure;
-plot(x_closed, y_closed, 'bo-', 'LineWidth', 1);
-hold on;
-plot([true_circle(1,:), true_circle(1,1)], [true_circle(2,:),true_circle(2,1)], 'k--','LineWidth', 1);
-plot(test_center(1), test_center(2), 'rx', 'MarkerSize', 10, 'LineWidth', 2);
-legend('Predicted Circle', 'True Circle', 'Center');
-axis equal;
-%title('Unit Circle Prediction by Neural Network');
-xlabel('X'); ylabel('Y');
-grid on;
 
 %% Plot the four predictions
 
@@ -112,12 +99,12 @@ figure;
 
 % Epoch 1
 
-x1_closed = [pred_epoch1(:,1), pred_epoch1(1,1)];
-y1_closed = [pred_epoch1(:,2), pred_epoch1(2,1)];
+x1_closed=[pred_epoch1(:,1); pred_epoch1(1,1)];
+y1_closed=[pred_epoch1(:,2); pred_epoch1(1,2)];
 
 subplot(2,2,1);
 
-plot(x1_closed(:,1),y1_closed(:,2),'bo-','LineWidth',1);
+plot(x1_closed,y1_closed,'bo-','LineWidth',1);
 hold on;
 
 plot([true_circle(1,:),true_circle(1,1)],[true_circle(2,:),true_circle(2,1)], ...
@@ -132,12 +119,12 @@ grid on;
 
 % Epoch 3
 
-x3_closed = [pred_epoch3(:,1), pred_epoch3(1,1)];
-y3_closed = [pred_epoch3(:,2), pred_epoch3(2,1)];
+x3_closed = [pred_epoch3(:,1); pred_epoch3(1,1)];
+y3_closed = [pred_epoch3(:,2); pred_epoch3(1,2)];
 
 subplot(2,2,2);
 
-plot(x3_closed(:,1),y3_closed(:,2),'bo-','LineWidth',1);
+plot(x3_closed,y3_closed,'bo-','LineWidth',1);
 hold on;
 
 plot([true_circle(1,:),true_circle(1,1)],[true_circle(2,:),true_circle(2,1)], ...
@@ -152,12 +139,12 @@ grid on;
 
 % Epoch 5
 
-x5_closed = [pred_epoch5(:,1), pred_epoch5(1,1)];
-y5_closed = [pred_epoch5(:,2), pred_epoch5(2,1)];
+x5_closed = [pred_epoch5(:,1); pred_epoch5(1,1)];
+y5_closed = [pred_epoch5(:,2); pred_epoch5(1,2)];
 
 subplot(2,2,3);
 
-plot(x5_closed(:,1),y5_closed(:,2),'bo-','LineWidth',1);
+plot(x5_closed,y5_closed,'bo-','LineWidth',1);
 hold on;
 
 plot([true_circle(1,:),true_circle(1,1)],[true_circle(2,:),true_circle(2,1)], ...
@@ -172,12 +159,12 @@ grid on;
 
 % Epoch 7
 
-x7_closed = [pred_epoch7(:,1), pred_epoch7(1,1)];
-y7_closed = [pred_epoch7(:,2), pred_epoch7(2,1)];
+x7_closed = [pred_epoch7(:,1); pred_epoch7(1,1)];
+y7_closed = [pred_epoch7(:,2); pred_epoch7(1,2)];
 
 subplot(2,2,4);
 
-plot(x7_closed(:,1),y7_closed(:,2),'bo-','LineWidth',1);
+plot(x7_closed,y7_closed,'bo-','LineWidth',1);
 hold on;
 
 plot([true_circle(1,:),true_circle(1,1)],[true_circle(2,:),true_circle(2,1)], ...
